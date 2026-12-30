@@ -33,6 +33,15 @@ body.fixed-top-nav {
   img {
     width: 100%;
   }
+
+  // on phones the photo sits above the text
+  @media (max-width: 575.98px) {
+    text-align: center;
+
+    img {
+      width: 65%;
+    }
+  }
 }
 
 // Images in the text never get wider than the screen
