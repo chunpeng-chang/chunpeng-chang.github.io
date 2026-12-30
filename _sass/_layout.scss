@@ -1,3 +1,5 @@
+$max-content-width: 930px !default; // set by max_width in _config.yml
+
 /******************************************************************************
  * Content
  ******************************************************************************/
@@ -22,11 +24,6 @@ body.fixed-top-nav {
   padding-top: 56px;
 }
 
-body.sticky-bottom-footer {
-  // Remove padding below footer.
-  padding-bottom: 0;
-}
-
 .container {
   max-width: $max-content-width;
 }
@@ -38,16 +35,8 @@ body.sticky-bottom-footer {
   }
 }
 
-// TODO: redefine content layout.
-
-/******************************************************************************
- * Publications
- ******************************************************************************/
-
-// TODO: redefine publications layout.
-
-/*****************************************************************************
-* Projects
-*****************************************************************************/
-
-// TODO: redefine projects layout.
+// Images in the text never get wider than the screen
+article p img {
+  max-width: 100%;
+  height: auto;
+}

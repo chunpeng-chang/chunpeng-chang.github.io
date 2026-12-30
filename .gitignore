@@ -1,13 +1,10 @@
 _site
 .bundle
-.sass-cache
 .jekyll-cache
 .jekyll-metadata
-.DS_store
+.sass-cache
+.DS_Store
 .ruby-version
-.tweet-cache
-Gemfile.lock
-assets/libs/
 node_modules/
 vendor
 .idea

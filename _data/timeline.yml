@@ -1,0 +1,99 @@
+# Career timeline on the about page, newest first here (the page shows the newest on the right).
+#
+# role:   shown in italics under the place
+# detail: optional short line shown when the logo is clicked
+# period: optional dates, for example "Mar 2023 - May 2025"
+# info:   optional longer text shown when the logo is clicked (Markdown, links work)
+# logos:  files in assets/img/timeline/. If a logo is hard to see on a dark background, add a second
+#         file for dark mode as "dark". Without logos, the place is shown as text.
+
+- year: 2025
+  role: ELLIS PhD
+  place: TU Delft
+  detail: Cognitive Robotics
+  period: 2025 – present
+  info: >-
+    Foundation models for autonomous vehicle perception, supervised by [Dr. Holger Caesar](https://sites.google.com/it-caesar.de/homepage/), [Prof. Abhinav Valada](https://rl.informatik.uni-freiburg.de/people/valada) and [Prof. Dariu Gavrila](https://www.tudelft.nl/staff/d.m.gavrila/).
+  logos:
+    - file: ellis.webp
+      dark: ellis-dark.webp
+    - file: tudelft.svg
+      dark: tudelft-dark.svg
+
+- year: 2025
+  role: PhD Researcher
+  place: Mercedes-Benz
+  detail: Scene Reasoning & Prediction
+  period: "2025"
+  info: >-
+    Developed vision-language models that combine multi-modal data for scene reasoning and long-term trajectory prediction in complex driving environments.
+  logos:
+    - file: mercedes.webp
+
+- year: 2023
+  role: Researcher
+  place: DFKI
+  detail: Augmented Vision
+  period: 2023 – 2025
+  info: >-
+    Multi-modal perception algorithms that combine vision and language, so robots can better understand and work with people in industrial settings. Part of an EU-funded project, with [Dr. Alain Pagani](https://av.dfki.de/members/pagani/).
+  logos:
+    - file: dfki.webp
+
+- year: 2021
+  role: Exchange
+  place: École Polytechnique
+  detail: Computer Science
+  period: 2021 – 2022
+  info: Focus on machine learning.
+  logos:
+    - file: polytechnique.webp
+      dark: polytechnique-dark.webp
+
+- year: 2021
+  role: Master Thesis
+  place: Uni Bonn
+  detail: Computer Vision Lab
+  period: "2021"
+  info: >-
+    Supervised by [Prof. Jürgen Gall](https://pages.iai.uni-bonn.de/gall_juergen/).
+  logos:
+    - file: bonn.webp
+      dark: bonn-dark.webp
+
+- year: 2019
+  role: M.S. in Media Informatics
+  place: RWTH Aachen
+  period: 2019 – 2022
+  info: Focus on machine learning and computer vision.
+  logos:
+    - file: rwth.webp
+      dark: rwth-dark.webp
+
+- year: 2018
+  role: Software Engineer
+  place: IBM
+  detail: Online Banking System
+  period: 2018 – 2019
+  info: >-
+    Built new features such as ETF trading and money transfer for CTBC Bank's online banking system, which later became the most used online bank in Taiwan with up to four million users. Worked with AngularJS, TypeScript and micro-services.
+  logos:
+    - file: ibm.webp
+
+- year: 2017
+  role: Intern
+  place: Furbo
+  detail: Interactive Pet Camera
+  period: "2017"
+  info: >-
+    Tested apps and firmware, tuned camera parameters for video quality, and supported the training of neural networks for object detection and tracking. Helped track down camera problems, cutting video delay by 50%.
+
+- year: 2014
+  role: B.S. in Computer Science
+  place: NCTU
+  detail: National Chiao Tung University
+  period: 2014 – 2018
+  info: Bachelor thesis with Prof. Yi-Bing Lin.
+  logos:
+    - file: nctu.webp
+      dark: nctu-dark.webp

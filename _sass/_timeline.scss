@@ -1,0 +1,185 @@
+/*******************************************************************************
+ * Career timeline on the about page (_data/timeline.yml)
+ * A row that slides sideways; clicking an entry shows its details below.
+ ******************************************************************************/
+
+.timeline {
+  clear: both;
+  padding: 1rem 0 1.5rem;
+}
+
+.timeline-track {
+  display: flex;
+  position: relative;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+
+  // The slider. Safari and Chrome would otherwise hide it until you scroll.
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: var(--global-divider-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--global-theme-color);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-color: var(--global-theme-color) var(--global-divider-color);
+    scrollbar-width: thin;
+  }
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  flex: 0 0 160px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0.5rem 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+
+  // The line through the dots
+  &::before {
+    content: "";
+    position: absolute;
+    top: 73px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--global-divider-color);
+  }
+
+  &:first-child::before {
+    left: 50%;
+  }
+
+  &:last-child::before {
+    right: 50%;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: -2px;
+  }
+
+  &:hover .timeline-logos,
+  &[aria-selected="true"] .timeline-logos {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  &:hover .timeline-place,
+  &[aria-selected="true"] .timeline-place {
+    color: var(--global-theme-color);
+  }
+
+  &[aria-selected="true"] .timeline-dot {
+    background-color: var(--global-theme-color);
+  }
+}
+
+.timeline-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+
+  img {
+    max-width: 125px;
+    max-height: 40px;
+  }
+}
+
+.timeline-wordmark {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.timeline-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 12px 0 8px;
+  border: 2px solid var(--global-theme-color);
+  border-radius: 50%;
+  background-color: var(--global-bg-color);
+}
+
+.timeline-year {
+  color: var(--global-theme-color);
+  font-weight: 500;
+}
+
+.timeline-place {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.timeline-role {
+  color: var(--global-text-color-light);
+  font-size: 0.8125rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+// All panels share one grid cell, so the page does not jump when switching
+.timeline-panels {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.timeline-panel {
+  grid-area: 1 / 1;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--global-theme-color);
+  visibility: hidden;
+  opacity: 0;
+
+  &.active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}
+
+.timeline-title {
+  font-weight: 500;
+}
+
+.timeline-detail {
+  color: var(--global-text-color-light);
+  font-size: 0.875rem;
+}
+
+.timeline-dark,
+html[data-theme="dark"] .timeline-light {
+  display: none;
+}
+
+html[data-theme="dark"] .timeline-dark {
+  display: inline;
+}

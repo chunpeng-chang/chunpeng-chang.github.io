@@ -1,0 +1,19 @@
+{%- assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' -%}
+{%- assign news_url = '/news/' | relative_url -%}
+<script type="application/json" id="search-data" data-src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}">
+  [
+    {%- for p in nav_pages -%}
+      { "id": "nav-{{ p.title | slugify }}", "section": "Navigation", "title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }} },
+    {%- endfor -%}
+    {%- for item in site.news -%}
+      { "id": "news-{{ forloop.index }}", "section": "News", "title": {{ item.content | strip_html | normalize_whitespace | truncatewords: 13 | jsonify }}, "url": {{ news_url | jsonify }} },
+    {%- endfor -%}
+    {%- if site.email %}{ "id": "socials-email", "section": "Socials", "title": "Send email", "url": "mailto:{{ site.email | encode_email }}" },{% endif -%}
+    {%- if site.scholar_userid %}{ "id": "socials-google-scholar", "section": "Socials", "title": "Google Scholar", "url": "https://scholar.google.com/citations?user={{ site.scholar_userid }}" },{% endif -%}
+    {%- if site.github_username %}{ "id": "socials-github", "section": "Socials", "title": "GitHub", "url": "https://github.com/{{ site.github_username }}" },{% endif -%}
+    {%- if site.linkedin_username %}{ "id": "socials-linkedin", "section": "Socials", "title": "LinkedIn", "url": "https://www.linkedin.com/in/{{ site.linkedin_username }}" },{% endif -%}
+    { "id": "theme-light", "section": "Theme", "title": "Change theme to light", "theme": "light" },
+    { "id": "theme-dark", "section": "Theme", "title": "Change theme to dark", "theme": "dark" },
+    { "id": "theme-system", "section": "Theme", "title": "Use system default theme", "theme": "system" }
+  ]
+</script>

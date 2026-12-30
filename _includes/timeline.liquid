@@ -1,0 +1,53 @@
+<section class="timeline" aria-label="Career timeline">
+  <div class="timeline-track" role="tablist" aria-label="Career timeline, oldest to newest">
+    {% for item in site.data.timeline reversed %}
+      <button
+        type="button"
+        class="timeline-item"
+        role="tab"
+        id="timeline-tab-{{ forloop.index }}"
+        aria-controls="timeline-panel-{{ forloop.index }}"
+        aria-label="{{ item.year }}: {{ item.role }} at {{ item.place }}"
+        {% if forloop.last %}aria-selected="true"{% else %}aria-selected="false" tabindex="-1"{% endif %}
+      >
+        <span class="timeline-logos">
+          {% for logo in item.logos %}
+            <img
+              {% if logo.dark %}class="timeline-light"{% endif %}
+              src="{{ logo.file | prepend: '/assets/img/timeline/' | relative_url }}"
+              alt=""
+            >
+            {% if logo.dark %}
+              <img class="timeline-dark" src="{{ logo.dark | prepend: '/assets/img/timeline/' | relative_url }}" alt="">
+            {% endif %}
+          {% else %}
+            <span class="timeline-wordmark">{{ item.place }}</span>
+          {% endfor %}
+        </span>
+        <span class="timeline-dot"></span>
+        <span class="timeline-year">{{ item.year }}</span>
+        <span class="timeline-place">{{ item.place }}</span>
+        <span class="timeline-role">{{ item.role }}</span>
+      </button>
+    {% endfor %}
+  </div>
+
+  <div class="timeline-panels">
+    {% for item in site.data.timeline reversed %}
+      <div
+        class="timeline-panel{% if forloop.last %} active{% endif %}"
+        role="tabpanel"
+        id="timeline-panel-{{ forloop.index }}"
+        aria-labelledby="timeline-tab-{{ forloop.index }}"
+      >
+        <div class="timeline-title">{{ item.role }} @ {{ item.place }}</div>
+        {% if item.detail or item.period %}
+          <div class="timeline-detail">
+            {{- item.detail }}{% if item.detail and item.period %} &middot; {% endif %}{{ item.period -}}
+          </div>
+        {% endif %}
+        {% if item.info %}{{ item.info | markdownify }}{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
